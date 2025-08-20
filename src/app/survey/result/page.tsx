@@ -1,9 +1,9 @@
-
 'use client';
 
 import { useSearchParams } from 'next/navigation';
 import styles from './Result.module.css';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 type ScentType = 'floral' | 'fruity' | 'woody' | 'spicy' | 'citrus' | 'musk' | 'powdery';
 
@@ -45,7 +45,7 @@ const scentData = {
   },
 };
 
-export default function SurveyResultPage() {
+function SurveyResult() {
   const searchParams = useSearchParams();
   const scent = searchParams.get('scent') as ScentType | null;
 
@@ -78,5 +78,14 @@ export default function SurveyResultPage() {
         </Link>
       </main>
     </div>
+  );
+}
+
+
+export default function SurveyResultPage() {
+  return (
+    <Suspense fallback={<div>결과를 불러오는 중...</div>}>
+      <SurveyResult />
+    </Suspense>
   );
 }
