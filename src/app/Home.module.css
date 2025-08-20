@@ -1,0 +1,130 @@
+@keyframes smoke-animation {
+  0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+  50% { opacity: 0.1; }
+  100% { opacity: 0; transform: scale(1.05) translateY(-10px); }
+}
+
+
+.mainContainer {
+  min-height: 100vh;
+  background-color: #121212; /* 어두운 배경색 */
+  color: #e0e0e0; /* 부드러운 흰색 텍스트 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  position: relative; /* 자식 요소의 position 기준 */
+  transition: background-color 0.5s ease; /* 마우스 오버 효과 */
+}
+
+.mainContainer:hover {
+  background-color: #1f1f1f; /* 마우스를 올리면 미묘하게 밝아짐 */
+}
+
+.heroSection {
+  position: relative;
+  padding: 4rem 2rem;
+  z-index: 2;
+}
+
+.smokeEffect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 60%);
+  transform: translate(-50%, -50%);
+  animation: smoke-animation 15s infinite linear;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+}
+
+.slogan {
+  font-size: 3.5rem;
+  font-weight: 300; /* 얇은 폰트 */
+  margin-bottom: 2rem;
+  letter-spacing: 1.5px;
+}
+
+.coreValueSection {
+  margin-top: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.description {
+  font-size: 1.03rem;
+  line-height: 1.6;
+  color: #b0b0b0; /* 약간 더 어두운 텍스트 */
+  margin-bottom: 2.5rem;
+}
+
+.ctaButton {
+  background-color: #c5a47e; /* 강조 색상 (골드 계열) */
+  color: #121212;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px; /* 둥근 버튼 */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .ctaButton:hover {
+    background-color: #d3b89c; /* 호버 시 더 밝은 색 */
+    transform: translateY(-3px); /* 살짝 떠오르는 효과 */
+  }
+}
+
+@media (max-width: 768px) {
+  .slogan {
+    font-size: 2.5rem;
+  }
+
+  .heroSection {
+    padding: 3rem 1.5rem;
+  }
+
+  .coreValueSection {
+    margin-top: 3rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .ctaButton {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .slogan {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+
+  .heroSection {
+    padding: 2rem 1rem;
+  }
+}
